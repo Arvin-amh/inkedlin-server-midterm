@@ -10,7 +10,7 @@ import java.nio.file.Paths;
 public class Server {
     public static void main(String[] args) {
         try {
-            Files.createDirectories(Paths.get("src/main/java/"));
+            Files.createDirectories(Paths.get("src/main/java/Com/Arvian/server/data"));
             HttpServer server = HttpServer.create(new InetSocketAddress(8080), 0);
             server.createContext("/users", new UserHandler());
             server.createContext("/follows", new FollowHandler());

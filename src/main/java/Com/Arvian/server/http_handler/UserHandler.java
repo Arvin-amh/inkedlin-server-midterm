@@ -7,6 +7,8 @@ import com.sun.net.httpserver.HttpHandler;
 import org.json.JSONObject;
 
 import java.io.*;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.sql.SQLException;
 
 public class UserHandler implements HttpHandler {
@@ -58,8 +60,7 @@ public class UserHandler implements HttpHandler {
                 } catch (Exception e) {
                     e.printStackTrace();
                 }
-                //TODO: What the actual fuck is the next line
-                //Files.createDirectories(Paths.get("src/main/java/com/sinarmin/server/assets/" + jsonObject.getString("id")));
+                Files.createDirectories(Paths.get("src/main/resources/" + jsonObject.getString("id")));
                 response = "Done";
                 break;
             case "PUT":
